@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thomas Associates — No.1 Real Estate Brokers in Kozhikode, Kerala</title>
+  <meta name="description" content="Thomas Associates — Kozhikode's most trusted real estate brokerage. Residential, commercial, warehouse rentals, godowns, and Dubai/UAE properties. Call 09387523327." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES
+    ============================================= */
+    :root {
+      --navy:    #0A0F1E;
+      --navy-2:  #0E1529;
+      --navy-3:  #131C35;
+      --gold:    #C9A84C;
+      --gold-lt: #E2C97E;
+      --gold-dk: #9E7D33;
+      --white:   #F5F0E8;
+      --muted:   #A8A090;
+      --card-bg: #101828;
+      --border:  rgba(201,168,76,0.2);
+      --ff-serif: 'Playfair Display', Georgia, serif;
+      --ff-sans:  'DM Sans', system-ui, sans-serif;
+      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--ff-sans);
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin-inline: auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-family: var(--ff-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+    }
+
+    /* Gold divider line */
+    .gold-line {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      font-family: var(--ff-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+    .btn-gold:hover {
+      background: var(--gold-lt);
+      border-color: var(--gold-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,168,76,0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(245,240,232,0.4);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .btn-wa {
+      background: #25D366;
+      color: #fff;
+      border-color: #25D366;
+    }
+    .btn-wa:hover {
+      background: #1ebe5c;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+    }
+
+    /* =============================================
+       BACKGROUND PATTERN (hero & accents)
+    ============================================= */
+    .bg-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bg-pattern::before,
+    .bg-pattern::after {
+      content: '';
+      position: absolute;
+      border: 1px solid rgba(201,168,76,0.06);
+    }
+    .bg-pattern::before {
+      width: 600px; height: 600px;
+      top: -200px; right: -100px;
+      transform: rotate(30deg);
+      border-radius: 8px;
+    }
+    .bg-pattern::after {
+      width: 400px; height: 400px;
+      bottom: -100px; left: -80px;
+      transform: rotate(15deg);
+      border-radius: 8px;
+    }
+
+    /* Diagonal line pattern for hero */
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          135deg,
+          rgba(201,168,76,0.04) 0px,
+          rgba(201,168,76,0.04) 1px,
+          transparent 1px,
+          transparent 60px
+        );
+      pointer-events: none;
+    }
+
+    /* =============================================
+       NAVIGATION
+    ============================================= */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.25rem 0;
+      transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(10,15,30,0.97);
+      padding: 0.85rem 0;
+      box-shadow: 0 2px 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .nav-logo-name {
+      font-family: var(--ff-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo-tag {
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: rgba(245,240,232,0.75);
+      letter-spacing: 0.04em;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .nav-phone {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gold);
+      transition: opacity var(--transition);
+    }
+    .nav-phone:hover { opacity: 0.8; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      border: none;
+      background: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: rgba(10,15,30,0.98);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      padding: 1rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: rgba(245,240,232,0.8);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: color var(--transition), padding var(--transition);
+    }
+    .mobile-nav a:hover {
+      color: var(--gold);
+      padding-left: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links, .nav-phone { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 800px; height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 8rem 0 5rem;
+      max-width: 780px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .hero-h1 {
+      font-family: var(--ff-serif);
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+    .hero-h1 .accent { color: var(--gold); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.6s forwards;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.8s forwards;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeIn 1s ease 1.2s forwards;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.6); opacity: 0.4; }
+    }
+
+    /* =============================================
+       STATS BAR
+    ============================================= */
+    #stats {
+      background: var(--navy-3);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 3.5rem 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      padding: 1.5rem 2rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: var(--ff-serif);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+
+    @media (max-width: 700px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(3) { border-right: 1px solid var(--border); border-top: 1px solid var(--border); }
+      .stat-item:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+    }
+    @media (max-width: 420px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-item { border-right: none !important; border-top: 1px solid var(--border); }
+      .stat-item:first-child { border-top: none; }
+    }
+
+    /* =============================================
+       SERVICES
+    ============================================= */
+    #services {
+      padding: 6rem 0;
+      position: relative;
+    }
+    #services .bg-pattern { opacity: 0.5; }
+    .services-header { margin-bottom: 3.5rem; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.2rem 2rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(201,168,76,0.06), transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201,168,76,0.4);
+      box-shadow: 0 20px 50px rgba(201,168,76,0.1);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 52px; height: 52px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+      transition: background var(--transition);
+    }
+    .service-card:hover .service-icon {
+      background: rgba(201,168,76,0.2);
+    }
+    .service-name {
+      font-family: var(--ff-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .service-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-top: 1rem;
+      transition: gap var(--transition);
+    }
+    .service-card:hover .service-link { gap: 0.6rem; }
+
+    @media (max-width: 900px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .services-grid { grid-template-columns: 1fr; } }
+
+    /* =============================================
+       ABOUT
+    ============================================= */
+    #about {
+      padding: 6rem 0;
+      background: var(--navy-2);
+      position: relative;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    /* CSS art — decorative frame */
+    .about-art {
+      position: relative;
+      aspect-ratio: 4/5;
+      max-height: 480px;
+    }
+    .about-art-outer {
+      position: absolute;
+      inset: 0;
+      border: 2px solid rgba(201,168,76,0.25);
+      border-radius: 4px;
+    }
+    .about-art-inner {
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 2px;
+    }
+    .about-art-center {
+      position: absolute;
+      inset: 32px;
+      background: linear-gradient(135deg, var(--navy-3) 0%, var(--card-bg) 100%);
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .about-art-monogram {
+      font-family: var(--ff-serif);
+      font-size: 5rem;
+      font-weight: 700;
+      color: var(--gold);
+      opacity: 0.15;
+      line-height: 1;
+    }
+    .about-art-text {
+      font-family: var(--ff-serif);
+      font-size: 1rem;
+      color: var(--gold);
+      opacity: 0.6;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 1.6;
+    }
+    /* Corner accents */
+    .about-art-corner {
+      position: absolute;
+      width: 24px; height: 24px;
+    }
+    .about-art-corner.tl { top: -1px; left: -1px; border-top: 3px solid var(--gold); border-left: 3px solid var(--gold); }
+    .about-art-corner.tr { top: -1px; right: -1px; border-top: 3px solid var(--gold); border-right: 3px solid var(--gold); }
+    .about-art-corner.bl { bottom: -1px; left: -1px; border-bottom: 3px solid var(--gold); border-left: 3px solid var(--gold); }
+    .about-art-corner.br { bottom: -1px; right: -1px; border-bottom: 3px solid var(--gold); border-right: 3px solid var(--gold); }
+
+    /* Floating badge on art */
+    .about-art-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 100px; height: 100px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-serif);
+      color: var(--navy);
+      box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+    }
+    .about-art-badge span:first-child {
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .about-art-badge span:last-child {
+      font-size: 0.55rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      font-size: 0.97rem;
+    }
+    .about-pull {
+      font-family: var(--ff-serif);
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--gold-lt);
+      line-height: 1.5;
+      border-left: 3px solid var(--gold);
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+    }
+    .about-features {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .about-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+    .about-feature::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 850px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-art { max-height: 300px; margin: 0 auto; width: 80%; }
+    }
+
+    /* =============================================
+       TESTIMONIALS
+    ============================================= */
+    #testimonials {
+      padding: 6rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonials-header { margin-bottom: 3rem; }
+    .testi-track-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .testi-track {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+    .testi-card {
+      flex: 0 0 calc(33.333% - 1rem);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      position: relative;
+    }
+    .testi-stars {
+      color: var(--gold);
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+    .testi-text {
+      font-size: 0.93rem;
+      color: rgba(245,240,232,0.8);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+      font-style: italic;
+    }
+    .testi-text::before { content: '\201C'; }
+    .testi-text::after  { content: '\201D'; }
+    .testi-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .testi-quote-mark {
+      position: absolute;
+      top: 1.2rem; right: 1.5rem;
+      font-family: var(--ff-serif);
+      font-size: 4rem;
+      color: rgba(201,168,76,0.08);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .testi-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .testi-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--gold);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .testi-btn:hover {
+      background: rgba(201,168,76,0.1);
+      border-color: var(--gold);
+    }
+    .testi-dots {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .testi-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .testi-dot.active {
+      background: var(--gold);
+      transform: scale(1.3);
+    }
+
+    @media (max-width: 900px) {
+      .testi-card { flex: 0 0 calc(50% - 0.75rem); }
+    }
+    @media (max-width: 580px) {
+      .testi-card { flex: 0 0 88%; }
+    }
+
+    /* =============================================
+       COVERAGE MAP
+    ============================================= */
+    #coverage {
+      padding: 6rem 0;
+      background: var(--navy-2);
+      text-align: center;
+    }
+    .coverage-header { margin-bottom: 3.5rem; }
+    .coverage-header .section-sub { margin-inline: auto; }
+
+    .coverage-map {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      height: 300px;
+    }
+    .coverage-map svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .cov-node-group { cursor: default; }
+    .cov-circle {
+      fill: var(--card-bg);
+      stroke: var(--gold);
+      stroke-width: 1.5;
+      transition: var(--transition);
+    }
+    .cov-circle:hover { fill: rgba(201,168,76,0.15); }
+    .cov-label {
+      fill: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+    .cov-sublabel {
+      fill: var(--gold);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 9px;
+      text-anchor: middle;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .cov-line {
+      stroke: var(--gold);
+      stroke-width: 1;
+      stroke-dasharray: 5 4;
+      opacity: 0.4;
+    }
+    .cov-pulse {
+      fill: var(--gold);
+      opacity: 0;
+      animation: pulse-ring 2.5s ease-in-out infinite;
+    }
+    .cov-pulse:nth-child(2) { animation-delay: 0.8s; }
+    .cov-pulse:nth-child(3) { animation-delay: 1.6s; }
+    @keyframes pulse-ring {
+      0%   { r: 22; opacity: 0.5; }
+      100% { r: 44; opacity: 0; }
+    }
+
+    /* =============================================
+       CONTACT
+    ============================================= */
+    #contact {
+      padding: 6rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #contact .bg-pattern { opacity: 0.3; }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-left .section-sub { margin-bottom: 2rem; }
+    .contact-phone-wrap {
+      margin: 2rem 0;
+    }
+    .contact-phone {
+      display: block;
+      font-family: var(--ff-serif);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.5rem;
+      transition: opacity var(--transition);
+    }
+    .contact-phone:hover { opacity: 0.8; }
+    .contact-phone-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .contact-info-icon {
+      width: 36px; height: 36px;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    /* Contact form */
+    .contact-form {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.5rem;
+    }
+    .form-title {
+      font-family: var(--ff-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.85rem 1rem;
+      color: var(--white);
+      font-family: var(--ff-sans);
+      font-size: 0.95rem;
+      transition: border-color var(--transition), background var(--transition);
+      outline: none;
+      resize: vertical;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(168,160,144,0.5);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: rgba(201,168,76,0.5);
+      background: rgba(201,168,76,0.04);
+    }
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      justify-content: center;
+    }
+
+    /* Form success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .form-success-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .form-success p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 800px) {
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: var(--navy-3);
+      border-top: 1px solid var(--border);
+      padding: 3.5rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand-name {
+      font-family: var(--ff-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .footer-brand-tag {
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .footer-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 280px;
+    }
+    .footer-heading {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .footer-links a {
+      font-size: 0.88rem;
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .footer-copy span { color: var(--gold); }
+    .footer-phone-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .footer-phone-link:hover { text-decoration: underline; }
+
+    @media (max-width: 700px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-desc { max-width: 100%; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* =============================================
+       FLOATING WHATSAPP BUTTON
+    ============================================= */
+    .wa-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 999;
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      animation: waPulse 2.5s ease-in-out infinite;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wa-float:hover {
+      transform: scale(1.12);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.6);
+      animation: none;
+    }
+    .wa-float svg {
+      width: 30px; height: 30px;
+    }
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5), 0 0 0 0 rgba(37,211,102,0.4); }
+      50%       { box-shadow: 0 4px 20px rgba(37,211,102,0.5), 0 0 0 14px rgba(37,211,102,0); }
+    }
+
+    /* =============================================
+       SECTION DIVIDER
+    ============================================= */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.2;
+    }
+
+    /* =============================================
+       UTILITY
+    ============================================= */
+    @media (max-width: 640px) {
+      .hero-btns { flex-direction: column; align-items: flex-start; }
+      .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- =============================================
+     NAVIGATION
+============================================= -->
+<header>
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <span class="nav-logo-name">Thomas Associates</span>
+          <span class="nav-logo-tag">Real Estate · Kozhikode</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#coverage">Coverage</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-cta">
+          <a href="tel:09387523327" class="nav-phone">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.94-.94a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16z"/></svg>
+            09387523327
+          </a>
+
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#services" class="mobile-link">Services</a>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#testimonials" class="mobile-link">Reviews</a>
+      <a href="#coverage" class="mobile-link">Coverage</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <a href="tel:09387523327" class="mobile-link" style="color:var(--gold);font-weight:600;">☎ 09387523327</a>
+    </div>
+  </nav>
+</header>
+
+<!-- =============================================
+     HERO
+============================================= -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <div class="bg-pattern"></div>
+  <div class="hero-glow"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">No. 1 Real Estate Brokers · Kozhikode</div>
+
+      <h1 class="hero-h1">
+        Kozhikode's Most<br />
+        <span class="accent">Trusted</span> Real Estate<br />
+        Partner
+      </h1>
+
+      <p class="hero-sub">
+        Residential &nbsp;·&nbsp; Commercial &nbsp;·&nbsp; Warehouse Rentals &nbsp;·&nbsp; International Properties
+      </p>
+
+      <div class="hero-btns">
+        <a href="#services" class="btn btn-gold">Explore Properties</a>
+        <a href="tel:09387523327" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.94-.94a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16z"/></svg>
+          Call Now: 09387523327
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- =============================================
+     STATS BAR
+============================================= -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <span class="stat-number" data-target="15" data-suffix="+">0</span>
+        <span class="stat-label">Years of Experience</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <span class="stat-number" data-target="500" data-suffix="+">0</span>
+        <span class="stat-label">Properties Sold</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <span class="stat-number" data-target="2" data-prefix="" data-text="Kerala &amp; UAE">Kerala &amp; UAE</span>
+        <span class="stat-label">Coverage Regions</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <span class="stat-number" data-text="100%">100%</span>
+        <span class="stat-label">Transparent Dealings</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     SERVICES
+============================================= -->
+<section id="services">
+  <div class="bg-pattern"></div>
+  <div class="container">
+    <div class="services-header">
+      <span class="section-label reveal">What We Offer</span>
+      <div class="gold-line reveal"></div>
+      <h2 class="section-title reveal">A Complete Range of<br />Real Estate Services</h2>
+      <p class="section-sub reveal reveal-delay-1">Whether you're buying your first home, leasing a warehouse, or investing in international property — we have you covered.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-icon">🏡</div>
+        <h3 class="service-name">Residential Buying &amp; Selling</h3>
+        <p class="service-desc">Find your dream home or sell at the best price. From apartments and villas to independent houses across Kozhikode and Kerala.</p>
+        <a href="#contact" class="service-link">Enquire Now →</a>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">🌿</div>
+        <h3 class="service-name">Land Deals</h3>
+        <p class="service-desc">Residential plots, agricultural land, and investment-grade land parcels. Deep local knowledge for the right land at the right price.</p>
+        <a href="#contact" class="service-link">Enquire Now →</a>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">🏢</div>
+        <h3 class="service-name">Commercial Properties</h3>
+        <p class="service-desc">Office spaces, retail outlets, business complexes, and commercial buildings across key locations in Kozhikode and Kochi.</p>
+        <a href="#contact" class="service-link">Enquire Now →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">🏭</div>
+        <h3 class="service-name">Warehouse &amp; Godown Rentals</h3>
+        <p class="service-desc">Premium warehouses and godowns for rent across Calicut. Ideal for logistics, storage, and industrial operations at competitive rates.</p>
+        <a href="#contact" class="service-link">Enquire Now →</a>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">✈️</div>
+        <h3 class="service-name">Dubai &amp; UAE Properties</h3>
+        <p class="service-desc">Gated communities, apartments, and investment properties in Dubai and across the UAE. End-to-end support for NRIs and global investors.</p>
+        <a href="#contact" class="service-link">Enquire Now →</a>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">🗺️</div>
+        <h3 class="service-name">Pan-Kerala Coverage</h3>
+        <p class="service-desc">From Kozhikode to Kochi, Thrissur to Thiruvananthapuram — our network spans all of Kerala for buyers, sellers, and investors.</p>
+        <a href="#contact" class="service-link">Enquire Now →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- =============================================
+     ABOUT
+============================================= -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- CSS Art Frame -->
+      <div class="about-art reveal">
+        <div class="about-art-outer">
+          <div class="about-art-corner tl"></div>
+          <div class="about-art-corner tr"></div>
+          <div class="about-art-corner bl"></div>
+          <div class="about-art-corner br"></div>
+          <div class="about-art-inner"></div>
+          <div class="about-art-center">
+            <div class="about-art-monogram">TA</div>
+            <div class="about-art-text">
+              Est. 2009<br />
+              Kozhikode, Kerala
+            </div>
+          </div>
+        </div>
+        <div class="about-art-badge">
+          <span>15+</span>
+          <span>Years<br/>Trusted</span>
+        </div>
+      </div>
+
+      <!-- Copy -->
+      <div class="about-copy">
+        <span class="section-label reveal">About Us</span>
+        <div class="gold-line reveal"></div>
+        <h2 class="section-title reveal">Kozhikode's Most<br />Connected Property Expert</h2>
+
+        <div class="reveal reveal-delay-1">
+          <p>Thomas Associates has been at the heart of Kozhikode's real estate market for over 15 years. Built on trust, local knowledge, and a deep personal commitment to every client, we are the brokers that families and investors return to again and again.</p>
+          <p>We've helped hundreds of families find their dream homes, guided investors through commercial acquisitions, and helped businesses secure the perfect warehouse or godown space in Calicut. Our network extends beyond Kerala — serving clients who dream of a home or investment in Dubai and the UAE.</p>
+        </div>
+
+        <blockquote class="about-pull reveal reveal-delay-2">
+          "Genuine. Experienced. Results-Driven."
+        </blockquote>
+
+        <div class="reveal reveal-delay-3">
+          <p>What sets us apart is simple: we tell you the truth. No inflated figures, no false promises. Just honest guidance, transparent pricing, and relationships that last beyond the deal.</p>
+        </div>
+
+        <div class="about-features reveal reveal-delay-3">
+          <div class="about-feature">Deeply rooted in Kozhikode — we know every neighbourhood</div>
+          <div class="about-feature">Serving residential, commercial, and industrial clients</div>
+          <div class="about-feature">International property expertise — Dubai &amp; UAE</div>
+          <div class="about-feature">100% transparent in every transaction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- =============================================
+     TESTIMONIALS
+============================================= -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testimonials-header">
+      <span class="section-label reveal">Client Reviews</span>
+      <div class="gold-line reveal"></div>
+      <h2 class="section-title reveal">What Our Clients Say</h2>
+      <p class="section-sub reveal reveal-delay-1">Real words from real clients — the trust of hundreds of families and investors across Kerala and beyond.</p>
+    </div>
+
+    <div class="testi-track-wrap reveal">
+      <div class="testi-track" id="testiTrack">
+
+        <div class="testi-card">
+          <div class="testi-quote-mark">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">From the initial consultation to the final closing, the process was seamless and stress-free. Thomas Associates demonstrated exceptional knowledge.</p>
+          <div class="testi-name">— James KJ</div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-quote-mark">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">One of the most dedicated, knowledgeable, and passionate real estate professionals I've ever met.</p>
+          <div class="testi-name">— Jilson</div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-quote-mark">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Professional, polite, and always available to answer my questions. Couldn't be happier with the service.</p>
+          <div class="testi-name">— Shyamdath C</div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-quote-mark">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Negotiations and paperwork were handled smoothly and efficiently. The team guided me through each step.</p>
+          <div class="testi-name">— Akshay M</div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-quote-mark">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Trustworthy, reliable — one of the most trusted agencies in Calicut. Highly recommend Thomas Associates.</p>
+          <div class="testi-name">— Athul A</div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-quote-mark">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">They helped my brother buy a property in Dubai, UAE — in a gated community. Excellent support from start to finish.</p>
+          <div class="testi-name">— Subhisha Madhu</div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-quote-mark">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">If you want a great location in Calicut, connect to Thomas Associates — highly connected and 100% trustable.</p>
+          <div class="testi-name">— Hashir Zafran</div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-quote-mark">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Best real estate service in Kozhikode. Quick response and very good service every step of the way.</p>
+          <div class="testi-name">— Verified Client</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="testi-controls reveal">
+      <button class="testi-btn" id="testiPrev" aria-label="Previous">&#8592;</button>
+      <div class="testi-dots" id="testiDots"></div>
+      <button class="testi-btn" id="testiNext" aria-label="Next">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- =============================================
+     COVERAGE MAP
+============================================= -->
+<section id="coverage">
+  <div class="container">
+    <div class="coverage-header">
+      <span class="section-label reveal">Our Reach</span>
+      <div class="gold-line reveal" style="margin-inline:auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);"></div>
+      <h2 class="section-title reveal">We Find Your Property,<br />Wherever It Is</h2>
+      <p class="section-sub reveal reveal-delay-1">From the hills of Kozhikode to the skyline of Dubai — our reach is as wide as your ambition.</p>
+    </div>
+
+    <div class="coverage-map reveal">
+      <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Connection lines -->
+        <line class="cov-line" x1="175" y1="120" x2="350" y2="150"/>
+        <line class="cov-line" x1="350" y1="150" x2="525" y2="80"/>
+        <line class="cov-line" x1="175" y1="120" x2="290" y2="230"/>
+        <line class="cov-line" x1="350" y1="150" x2="290" y2="230"/>
+        <line class="cov-line" x1="525" y1="80" x2="290" y2="230"/>
+
+        <!-- Pulse rings -->
+        <!-- Kozhikode -->
+        <circle class="cov-pulse" cx="175" cy="120" r="22"/>
+        <circle class="cov-pulse" cx="175" cy="120" r="22" style="animation-delay:0.8s"/>
+
+        <!-- Kochi -->
+        <circle class="cov-pulse" cx="350" cy="150" r="22" style="animation-delay:0.4s"/>
+
+        <!-- Dubai -->
+        <circle class="cov-pulse" cx="525" cy="80" r="22" style="animation-delay:1.2s"/>
+
+        <!-- Kerala node -->
+        <circle class="cov-pulse" cx="290" cy="230" r="22" style="animation-delay:0.6s"/>
+
+        <!-- Node: Kozhikode (main HQ) -->
+        <g class="cov-node-group">
+          <circle cx="175" cy="120" r="38" fill="rgba(201,168,76,0.08)" stroke="var(--gold)" stroke-width="1.5"/>
+          <circle cx="175" cy="120" r="24" fill="rgba(201,168,76,0.15)" stroke="var(--gold)" stroke-width="1"/>
+          <circle cx="175" cy="120" r="6" fill="var(--gold)"/>
+          <text class="cov-label" x="175" y="172">Kozhikode</text>
+          <text class="cov-sublabel" x="175" y="186">HQ · Calicut</text>
+        </g>
+
+        <!-- Node: Kochi -->
+        <g class="cov-node-group">
+          <circle cx="350" cy="150" r="32" fill="rgba(201,168,76,0.06)" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="350" cy="150" r="5" fill="var(--gold)"/>
+          <text class="cov-label" x="350" y="197">Kochi</text>
+          <text class="cov-sublabel" x="350" y="211">Ernakulam</text>
+        </g>
+
+        <!-- Node: Dubai UAE -->
+        <g class="cov-node-group">
+          <circle cx="525" cy="80" r="34" fill="rgba(201,168,76,0.06)" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="525" cy="80" r="5" fill="var(--gold)"/>
+          <text class="cov-label" x="525" y="128">Dubai, UAE</text>
+          <text class="cov-sublabel" x="525" y="142">International</text>
+        </g>
+
+        <!-- Node: Across Kerala -->
+        <g class="cov-node-group">
+          <circle cx="290" cy="230" r="30" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.5)" stroke-width="1" stroke-dasharray="3 4"/>
+          <circle cx="290" cy="230" r="4" fill="rgba(201,168,76,0.7)"/>
+          <text class="cov-label" x="290" y="272">Across Kerala</text>
+          <text class="cov-sublabel" x="290" y="286">All Districts</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- =============================================
+     CONTACT
+============================================= -->
+<section id="contact">
+  <div class="bg-pattern"></div>
+  <div class="container">
+    <div class="contact-inner">
+
+      <div class="contact-left">
+        <span class="section-label reveal">Get In Touch</span>
+        <div class="gold-line reveal"></div>
+        <h2 class="section-title reveal">Let's Find Your<br />Perfect Property</h2>
+        <p class="section-sub reveal reveal-delay-1">Ready to buy, sell, or rent? Reach out and we'll connect you with the right opportunity — fast, personally, and without the runaround.</p>
+
+        <div class="contact-phone-wrap reveal reveal-delay-2">
+          <a href="tel:09387523327" class="contact-phone">09387523327</a>
+          <div class="contact-phone-label">Call us anytime</div>
+        </div>
+
+        <div class="reveal reveal-delay-2">
+          <a href="https://wa.me/919387523327" class="btn btn-wa" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Chat on WhatsApp
+          </a>
+        </div>
+
+        <div class="contact-info-list reveal reveal-delay-3">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📍</div>
+            <span>Kozhikode (Calicut), Kerala, India</span>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">🌐</div>
+            <span>thomasassociatesreal.com</span>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">🏠</div>
+            <span>Serving Kozhikode · Kochi · Pan-Kerala · Dubai UAE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form reveal reveal-delay-2">
+        <h3 class="form-title">Send Us a Message</h3>
+
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="formName">Your Name</label>
+            <input type="text" id="formName" name="name" placeholder="e.g. Rahul Menon" required />
+          </div>
+          <div class="form-group">
+            <label for="formPhone">Phone Number</label>
+            <input type="tel" id="formPhone" name="phone" placeholder="e.g. 09876543210" required />
+          </div>
+          <div class="form-group">
+            <label for="formMessage">Your Requirement</label>
+            <textarea id="formMessage" name="message" rows="5" placeholder="Tell us what you're looking for — buying, selling, renting a warehouse, land, commercial space..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold form-submit">Send Message</button>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">✦</div>
+          <h4 style="font-family:var(--ff-serif);color:var(--gold);margin-bottom:0.5rem;">Message Received!</h4>
+          <p>Thank you for reaching out. We'll be in touch with you shortly on the number you provided.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     FOOTER
+============================================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-brand-name">Thomas Associates</div>
+        <div class="footer-brand-tag">No.1 Real Estate Brokers · Kozhikode</div>
+        <p class="footer-desc">Kozhikode's most trusted real estate brokerage — serving families, investors, and businesses across Kerala and beyond for over 15 years.</p>
+      </div>
+
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#testimonials">Client Reviews</a></li>
+          <li><a href="#coverage">Our Coverage</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-heading">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:09387523327" class="footer-phone-link">09387523327</a></li>
+          <li><a href="https://wa.me/919387523327" target="_blank" rel="noopener">WhatsApp Us</a></li>
+          <li style="color:var(--muted);font-size:0.88rem;">Kozhikode, Kerala</li>
+          <li style="color:var(--muted);font-size:0.88rem;">thomasassociatesreal.com</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 <span>Thomas Associates</span>. All Rights Reserved. Kozhikode, Kerala.</div>
+      <a href="tel:09387523327" class="footer-phone-link">☎ 09387523327</a>
+    </div>
+  </div>
+</footer>
+
+<!-- =============================================
+     FLOATING WHATSAPP BUTTON
+============================================= -->
+<a href="https://wa.me/919387523327" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<!-- =============================================
+     JAVASCRIPT
+============================================= -->
+<script>
+  // ── NAVBAR ──────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    mobileNav.classList.toggle('open');
+  });
+  // Close mobile nav on link click
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      mobileNav.classList.remove('open');
+    });
+  });
+
+  // ── SCROLL REVEAL (IntersectionObserver) ────
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ── COUNTER ANIMATION ────────────────────────
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    if (!target || el.dataset.text) return; // skip non-numeric
+    const duration = 1800;
+    const start = performance.now();
+    const update = (now) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+
+  const counterEls = document.querySelectorAll('.stat-number[data-target]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counterEls.forEach(el => counterObserver.observe(el));
+
+  // ── TESTIMONIAL CAROUSEL ──────────────────────
+  (function () {
+    const track = document.getElementById('testiTrack');
+    const dotsWrap = document.getElementById('testiDots');
+    const cards = track.querySelectorAll('.testi-card');
+    const total = cards.length;
+    let current = 0;
+    let autoTimer;
+
+    function getVisible() {
+      if (window.innerWidth >= 900) return 3;
+      if (window.innerWidth >= 580) return 2;
+      return 1;
+    }
+
+    function maxIndex() {
+      return Math.max(0, total - getVisible());
+    }
+
+    function buildDots() {
+      dotsWrap.innerHTML = '';
+      const pages = maxIndex() + 1;
+      for (let i = 0; i < pages; i++) {
+        const d = document.createElement('button');
+        d.className = 'testi-dot' + (i === current ? ' active' : '');
+        d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        d.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(d);
+      }
+    }
+
+    function goTo(idx) {
+      current = Math.max(0, Math.min(idx, maxIndex()));
+      const cardWidth = cards[0].offsetWidth + 24; // gap=1.5rem=24px
+      track.style.transform = `translateX(-${current * cardWidth}px)`;
+      dotsWrap.querySelectorAll('.testi-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === current);
+      });
+    }
+
+    function next() { goTo(current >= maxIndex() ? 0 : current + 1); }
+    function prev() { goTo(current <= 0 ? maxIndex() : current - 1); }
+
+    function startAuto() {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(next, 4500);
+    }
+
+    document.getElementById('testiNext').addEventListener('click', () => { next(); startAuto(); });
+    document.getElementById('testiPrev').addEventListener('click', () => { prev(); startAuto(); });
+
+    // Touch swipe
+    let touchStartX = 0;
+    track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) { dx < 0 ? next() : prev(); startAuto(); }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => { buildDots(); goTo(Math.min(current, maxIndex())); });
+
+    buildDots();
+    goTo(0);
+    startAuto();
+  })();
+
+  // ── CONTACT FORM ──────────────────────────────
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
